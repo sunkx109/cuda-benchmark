@@ -1,0 +1,2 @@
+add_executable(latency_pointer_chase latency_pointer_chase.cu)
+target_link_libraries(latency_pointer_chase PRIVATE harness)

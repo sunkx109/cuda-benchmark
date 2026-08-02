@@ -1,0 +1,62 @@
+# clang-format config for CUDA microbenchmark project
+# BasedOnStyle: Google
+Language: Cpp
+BasedOnStyle: Google
+
+# 缩进
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+
+# 列宽
+ColumnLimit: 100
+
+# 大括号风格
+BreakBeforeBraces: Allman
+
+# 指针/引用靠左（CUDA 惯例）
+PointerAlignment: Left
+
+# 空格
+SpaceAfterCStyleCast: true
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+
+# 头文件排序
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeCategories:
+  # CUDA/GPU 头文件排最前
+  - Regex: '^<(cuda|cuda_runtime|device_launch_parameters|cooperative_groups|mma)'
+    Priority: 1
+  # 项目头文件
+  - Regex: '^"common/'
+    Priority: 2
+  # 其他项目头文件
+  - Regex: '^".*"'
+    Priority: 3
+  # 标准库
+  - Regex: '^<.*>'
+    Priority: 4
+
+# 对齐
+AlignConsecutiveAssignments: false
+AlignConsecutiveDeclarations: false
+
+# CUDA 相关：不拆分短函数/if
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+
+# 换行
+BinPackArguments: true
+BinPackParameters: true
+
+# 注释
+ReflowComments: false  # 不自动重排注释，避免破坏 inline PTX 注释
+
+# 预处理指令
+IndentPPDirectives: None
+
+# CUDA kernel launch 的 <<<>>> 语法特殊处理
+# clang-format 可能无法完美处理，如遇问题用 // clang-format off/on 包裹
